@@ -32,3 +32,16 @@ void PlaceOfInterest::PickUpCollectable(Collectable *collectable, Player *player
     }
 }
 
+void PlaceOfInterest::printInfo() const {
+    std::cout<<m_name<<" - "<<m_description<<std::endl;
+    if (m_collectables.size()==0 and (!m_hasRuby)) {
+        std::cout<<"theres nothing interesting here.\n";
+    } else {
+        std::cout<<"you can:\n";
+        for (Collectable *collectable : m_collectables) {
+            std::cout<<"pick up "<<collectable->printInfo()<<"\n";
+        }
+        if (m_hasRuby)std::cout<<"Pick up ruby\n";
+    }
+}
+
