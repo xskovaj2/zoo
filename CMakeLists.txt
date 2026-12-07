@@ -15,4 +15,8 @@ add_executable(untitled main.cpp
         Room.cpp
         Room.h
         PlaceOfInterest.cpp
-        PlaceOfInterest.h)
+        PlaceOfInterest.h
+        Door.cpp
+        Door.h
+        Menu.cpp
+        Menu.h)
