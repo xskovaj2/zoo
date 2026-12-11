@@ -4,10 +4,10 @@
 
 #include "Player.h"
 
-Player::Player(std::string name) {
+Player::Player(std::string name, Room* location) {
     m_name = name;
     m_rubbiesOwned = 0;
-    m_location = hallway;
+    m_location = location;
     m_inventory = std::vector<Collectable *>();
     m_lore = std::vector<Collectable *>();
 }
@@ -16,7 +16,7 @@ std::string Player::getName() const {
     return m_name;
 }
 
-bool Player::isInInventory(Collectable *collectable) const {
+bool Player::isInInventoryPointer(Collectable *collectable) const {
     for (Collectable* item : m_inventory) {
         if (item == collectable) {
             return true;
@@ -25,19 +25,29 @@ bool Player::isInInventory(Collectable *collectable) const {
     return false;
 }
 
-void Player::addCollectable(Collectable *collectable) {
+bool Player::isInInventoryName(std::string itemName) const {
+    for (Collectable* item : m_inventory) {
+        if (item->getName() == itemName) {
+            return true;
+        }
+    }
+    return false;
+}
+
+void Player::addCollectable(PlaceOfInterest* place, Collectable *collectable) {
     if (collectable->getType()=="item") {
         m_inventory.push_back(collectable);
     } else {
         m_lore.push_back(collectable);
     }
+    place->removeCollectable(collectable);
 }
 
 int Player::getRubbies() const {
     return m_rubbiesOwned;
 }
 
-std::string Player::getLocation() const {
+Room* Player::getLocation() const {
     return m_location;
 }
 

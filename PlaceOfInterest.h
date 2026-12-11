@@ -5,7 +5,6 @@
 #ifndef UNTITLED_PLACEOFINTEREST_H
 #define UNTITLED_PLACEOFINTEREST_H
 #include "Collectable.h"
-#include "Player.h"
 #include <vector>
 
 
@@ -19,8 +18,7 @@ class PlaceOfInterest {
     std::string getName() const;
     std::string getDescription() const;
     std::vector<Collectable*> getCollectables() const;
-    void PickUpCollectable(Collectable* collectable, Player* player);
-    void printInfo() const;
+    void removeCollectable(Collectable* collectable);
 };
 
 

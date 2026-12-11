@@ -23,7 +23,3 @@ std::string Collectable::getDescription() const {
     return m_description;
 }
 
-void Collectable::printInfo() const {
-    std::cout<<m_name<<" - "<<m_description<<std::endl;
-};
-

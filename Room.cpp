@@ -4,30 +4,24 @@
 
 #include "Room.h"
 
-Room::Room(std::string name, std::string description, std::vector<PlaceOfInterest *> places,
-    std::vector<Door *> doors) {
+/*std::string Room::nameFromId(int id) {
+    //TO DO
+}*/
+
+Room::Room(int id, std::string name, std::string description, std::vector<PlaceOfInterest *> places,
+            std::vector<Room *> adjacentRooms, bool locked, Collectable* key) {
+    m_id = id;
     m_description = description;
     m_name = name;
     m_places = places;
-    m_doors = doors;
+    m_adjacentRooms = adjacentRooms;
+    m_locked = locked;
+    m_key = key;
 }
 
 Room::~Room() {
     for (PlaceOfInterest *place : m_places) {
         delete place;
-    }
-    for (Door *door : m_doors) {
-        delete door;
-    }
-}
-
-void Room::printInfo() {
-    std::cout<<m_description<<std::endl<<"you can: \n";
-    for (PlaceOfInterest *place : m_places) {
-        std::cout<<"Search "<<place->getName()<<std::endl;
-    }
-    for (Door *door : m_doors) {
-        std::cout<<"Go through "<<door->getDirection()<<" door\n";
     }
 }
 
@@ -43,6 +37,19 @@ std::vector<PlaceOfInterest *> Room::getPlaces() {
     return m_places;
 }
 
-std::vector<Door *> Room::getDoors() {
-    return m_doors;
+
+std::vector<Room *> Room::getAdjacentRooms() {
+    return m_adjacentRooms;
+}
+
+bool Room::isLocked() {
+    return m_locked;
+}
+
+void Room::unlock() {
+    m_locked = false;
+}
+
+Collectable * Room::getKey() {
+    return m_key;
 }

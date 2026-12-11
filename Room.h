@@ -4,25 +4,29 @@
 
 #ifndef UNTITLED_ROOM_H
 #define UNTITLED_ROOM_H
-#include "Player.h"
-#include "Door.h"
-#include "Item.h"
-#include "Lore.h"
+#include "PlaceOfInterest.h"
 
 
 class Room {
+    int m_id;
     std::string m_name;
     std::string m_description;
     std::vector<PlaceOfInterest*> m_places;
-    std::vector<Door*> m_doors;
+    std::vector<Room*> m_adjacentRooms;
+    bool m_locked;
+    Collectable* m_key;
     public:
-    Room(std::string name, std::string description, std::vector<PlaceOfInterest*> places, std::vector<Door*> doors);
+    //static std::string nameFromId(int id);
+    Room(int id, std::string name, std::string description, std::vector<PlaceOfInterest*> places,
+         std::vector<Room*> adjacentRooms, bool locked, Collectable* key);
     ~Room();
-    void printInfo();
     std::string getName();
     std::string getDescription();
     std::vector<PlaceOfInterest*> getPlaces();
-    std::vector<Door*> getDoors();
+    std::vector<Room*> getAdjacentRooms();
+    bool isLocked();
+    void unlock();
+    Collectable* getKey();
 };
 
 

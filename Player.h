@@ -4,10 +4,8 @@
 
 #ifndef UNTITLED_PLAYER_H
 #define UNTITLED_PLAYER_H
-#include "PlaceOfInterest.h"
-#include "Collectable.h"
-#include <vector>
 #include "Room.h"
+#include <vector>
 
 class Player {
     std::string m_name;
@@ -16,12 +14,13 @@ class Player {
     int m_rubbiesOwned;
     Room*  m_location;
     public:
-    Player(std::string name);
+    Player(std::string name, Room* location);
     std::string getName () const;
-    bool isInInventory(Collectable* collectable) const;
-    void addCollectable(Collectable* collectable);
+    bool isInInventoryPointer(Collectable* collectable) const;
+    bool isInInventoryName(std::string itemName) const;
+    void addCollectable(PlaceOfInterest* place, Collectable* collectable);
     int getRubbies() const;
-    std::string getLocation() const;
+    Room* getLocation() const;
     void useItem(std::string itemName);
     void printItems() const;
     void printLores() const;
