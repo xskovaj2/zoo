@@ -4,9 +4,6 @@
 
 #ifndef ZOO_OUTPUT_H
 #define ZOO_OUTPUT_H
-#include <iostream>
-#include <Windows.h>
-#include "Room.h"
 #include "Player.h"
 
 class Output {
@@ -16,6 +13,7 @@ public:
     static void controls();
     void moveOutput(Room* room, Player* player);
     Output();
+    void intro(std::string name);
 };
 
 

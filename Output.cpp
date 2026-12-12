@@ -9,24 +9,30 @@ void Output::roomOutput(Room* room) {
     std::cout << room->getName()<<": \n";
     std::cout << room->getDescription()<<"\n";
     std::cout << "You can: \n";
+    int i = 1;
     for (PlaceOfInterest* place : room->getPlaces()) {
-        std::cout << "search "<<place->getName()<<"\n";
+        std::cout << i << " - search "<<place->getName()<<"\n";
+        i++;
     }
     for (Room* adjacent : room->getAdjacentRooms()) {
-        std::cout << "go to "<<adjacent->getName()<<"\n";
+        std::cout<< i << " - go to "<<adjacent->getName()<<"\n";
+        i++;
     }
+    std::cout << "type number of your action of choice\n";
 }
 
 void Output::placeOutput(PlaceOfInterest* place) {
     controls();
     std::cout << place->getName()<<": \n";
     std::cout << place->getDescription()<<"\n";
-    std::cout << "You can: \n";
+    int i = 1;
     if (place->getCollectables().size()==0) std::cout << "Theres nothing interesting here.\n";
+    else  std::cout << "You can: \n";
     for (Collectable* collectable : place->getCollectables()) {
-        std::cout << "pick up "<<collectable->getName()<<"\n";
+        std::cout << i << " - pick up "<<collectable->getName()<<"\n";
+        i++;
     }
-    if (place->m_hasRuby) std::cout << "pick up ruby\n";
+    if (place->m_hasRuby) std::cout << i << " - pick up ruby\n";
 }
 
 void Output::controls() {
@@ -56,4 +62,13 @@ void Output::moveOutput(Room *room, Player *player) {
 }
 
 Output::Output() {
+}
+
+void Output::intro(std::string name) {
+    std::cout<<"Welcome to our game" << name << ".\n";
+    system("pause");
+    system("cls");
+    std::cout<<"tady bude intro\n";
+    system("pause");
+    system("cls");
 }

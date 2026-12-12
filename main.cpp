@@ -1,10 +1,12 @@
 #include "Output.h"
 #include "Room.h"
-
+#include "Menu.h"
+#include "Game.h"
+#include <Windows.h>
 
 
 int main() {
-    Collectable* key = new Collectable("kitchen key", "its a key to the kitchen wow", "item");
+    /*Collectable* key = new Collectable("kitchen key", "its a key to the kitchen wow", "item");
     std::vector<Collectable*> tableItems;
     tableItems.push_back(key);
     PlaceOfInterest* table = new PlaceOfInterest("table", "its a table", tableItems, true);
@@ -15,7 +17,24 @@ int main() {
 
     auto* o1 = new Output();
 
-    o1->roomOutput(kitchen);
+    o1->roomOutput(kitchen);*/
+
+    Menu menu;
+    Output output;
+    Game game;
+    //Map map;
+    Room hallway(1, "hallway", "yep its a hallway", {}, {}, false, nullptr);
+    std::string name = "";
+    if (menu.run()) {
+        std::cout << "what is your name?\n";
+        std::cin >> name;
+        Player player(name, &hallway);
+        output.intro(name);
+        game.run(&output, &player);
+
+    }
+
+
 
     return 0;
 }
