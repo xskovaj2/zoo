@@ -13,4 +13,14 @@ add_executable(untitled main.cpp
         PlaceOfInterest.cpp
         PlaceOfInterest.h
         Output.cpp
-        Output.h)
+        Output.h
+        Menu.cpp
+        Menu.h
+        Game.cpp
+        Game.h
+
+
+
+)
+
+
