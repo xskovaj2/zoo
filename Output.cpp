@@ -65,7 +65,7 @@ Output::Output() {
 }
 
 void Output::intro(std::string name) {
-    std::cout<<"Welcome to our game" << name << ".\n";
+    std::cout<<"Welcome to our game " << name << ".\n";
     system("pause");
     system("cls");
     std::cout<<"tady bude intro\n";
