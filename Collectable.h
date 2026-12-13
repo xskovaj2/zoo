@@ -17,6 +17,7 @@ public:
     std::string getType() const;
     std::string getName() const;
     std::string getDescription() const;
+    void printInfo() const;
 };
 
 
