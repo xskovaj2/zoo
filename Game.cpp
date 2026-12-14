@@ -5,9 +5,9 @@
 #include "Game.h"
 
 
-bool Game::isNumber(std::string choice) {
-    return !choice.empty() && std::all_of(choice.begin(), choice.end(), ::isdigit);
-}
+/*bool Game::isNumber(char choice) {
+   return isdigit(choice);
+}*/
 
 bool Game::isRoom(int choice, Player* player) {
     return (choice > 0 and choice <= player->getLocation()->getAdjacentRooms().size());
@@ -25,6 +25,7 @@ bool Game::isComand(std::string choice) {
 }
 
 //TO DO tidy up input processing idealne do te tridy
+//TO DO input check
 void Game::run(Output* output, Player* player) {
     while (m_isRunning) {
         std::string choice;
@@ -33,8 +34,8 @@ void Game::run(Output* output, Player* player) {
         if (isComand(choice)) {
             m_isRunning = output->executeCommand(choice, player);
         }
-        if (isNumber(choice)) {
-            int numChoice = stoi(choice);
+        if (isdigit(choice[0])) {
+            int numChoice = int(choice[0]);
             if (numChoice < 0 or numChoice > options) run(output, player);
             if (isRoom(numChoice, player)) {
                 player->changeLocation(player->getLocation()->getAdjacentRooms()[numChoice-1]);
@@ -45,18 +46,25 @@ void Game::run(Output* output, Player* player) {
                     std::cin >> choice;
                     if (isComand(choice)) {
                         m_isRunning = output->executeCommand(choice, player);
-                        if (isNumber(choice) and choice <= currentPlace->getCollectables() + currentPlace->m_hasRuby) {
-                            player->addCollectable(currentPlace, currentPlace->getCollectables()[stoi(choice)-1]) ;
-                        } else std::cout << "invalid input";
                     }
+                    if (isdigit(choice[0])) numChoice = int(choice[0]);
+                    if ((numChoice) <= (currentPlace->getCollectables().size() + currentPlace->m_hasRuby)) {
+                        if (numChoice <= currentPlace->getCollectables().size()) {
+                            player->addCollectable(currentPlace, currentPlace->getCollectables()[numChoice-1]) ;
+                        } else {
+                            player->pickUpRuby();
+                            currentPlace->m_hasRuby = false;
+                        }
+                    } else std::cout << "invalid input";
                 }
+            }
 
 
             }
         }
 
-    }
 }
+
 
 Game::Game(){
     m_isRunning = true;
