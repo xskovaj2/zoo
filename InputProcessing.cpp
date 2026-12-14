@@ -4,11 +4,11 @@
 /*
 #include "InputProcessing.h"
 
-//TO DO doplnit list o oficialni prvni slova nazvu minstosti
-enum listOfRooms {kitchen, lounge, study, maids, garden, basement, bathroom, hall};
+//TO DO udelat processing pro slova ne jenom cisla
 
-void InputProcessing:: mainProcess() {
-    std::string word;
+void InputProcessing:: mainProcess(int choice, Room* room, Player* player) {
+     do budoucna
+     std::string word;
     std::vector<std::string> fullInput = {};
     while (std::cin >> word) {
         for (char letter : word) {
@@ -19,4 +19,8 @@ void InputProcessing:: mainProcess() {
     if (fullInput[0] == "go" and fullInput[1] == "to") {
         if (fullInput[2].)
     }
+
+
+    }
+
 }*/

@@ -4,7 +4,7 @@
 
 #include "Output.h"
 
-void Output::roomOutput(Room* room) {
+int Output::roomOutput(Room* room) {
     controls();
     std::cout << room->getName()<<": \n";
     std::cout << room->getDescription()<<"\n";
@@ -19,9 +19,10 @@ void Output::roomOutput(Room* room) {
         i++;
     }
     std::cout << "type number of your action of choice\n";
+    return i-1;
 }
 
-void Output::placeOutput(PlaceOfInterest* place) {
+int Output::placeOutput(PlaceOfInterest* place) {
     controls();
     std::cout << place->getName()<<": \n";
     std::cout << place->getDescription()<<"\n";
@@ -33,6 +34,7 @@ void Output::placeOutput(PlaceOfInterest* place) {
         i++;
     }
     if (place->m_hasRuby) std::cout << i << " - pick up ruby\n";
+    return i-1;
 }
 
 void Output::controls() {
@@ -71,4 +73,24 @@ void Output::intro(std::string name) {
     std::cout<<"tady bude intro\n";
     system("pause");
     system("cls");
+}
+
+bool Output::executeCommand(std::string command, Player* player) {
+    //TO DO switch case
+    if (command == "i") {
+        for (Collectable* item : player->getInventory()) {
+            if (item->isItem()) item->printInfo();
+        }
+        std::cout << "rubbies: "<<player->getRubbies()<<"\n";
+    }
+    if (command == "l") {
+        for (Collectable* item : player->getInventory()) {
+            if (!item->isItem()) item->printInfo();
+        }
+    }
+    //if (command == "m") printMap();
+    if (command == "exit") {
+        return false;
+    }
+    return true;
 }

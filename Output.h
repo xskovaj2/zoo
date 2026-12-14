@@ -8,12 +8,13 @@
 
 class Output {
 public:
-    void roomOutput(Room* room);
-    void placeOutput(PlaceOfInterest* place);
+    int roomOutput(Room* room);
+    int placeOutput(PlaceOfInterest* place);
     static void controls();
     void moveOutput(Room* room, Player* player);
     Output();
     void intro(std::string name);
+    bool executeCommand(std::string command, Player* player);
 };
 
 

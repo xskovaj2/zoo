@@ -8,7 +8,7 @@ Collectable::Collectable(std::string name, std::string description, std::string 
     m_name = name;
     m_description = description;
     m_owned = false;
-     m_type = type;
+    m_type = type;
 }
 
 std::string Collectable::getType() const {
@@ -26,4 +26,10 @@ std::string Collectable::getDescription() const {
 void Collectable::printInfo() const
 {
     std::cout <<m_name<<""<<m_description<<std::endl;
+}
+
+bool Collectable::isItem() {
+    if (m_type == "item") {
+        return true;
+    }
 }

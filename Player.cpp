@@ -101,3 +101,7 @@ std::vector<Collectable *> Player::getLore() const {
 void Player::pickUpRuby() {
     m_rubbiesOwned++;
 }
+
+void Player::changeLocation(Room *room) {
+    m_location = room;
+}

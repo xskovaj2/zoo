@@ -18,6 +18,7 @@ public:
     std::string getName() const;
     std::string getDescription() const;
     void printInfo() const;
+    bool isItem();
 };
 
 

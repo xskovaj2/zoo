@@ -29,6 +29,7 @@ class Player {
     std::vector<Collectable*> getInventory() const;
     std::vector<Collectable*> getLore() const;
     void pickUpRuby();
+    void changeLocation(Room* room);
 };
 
 
