@@ -4,7 +4,6 @@
 
 #ifndef ZOO_GAME_H
 #define ZOO_GAME_H
-#include "Menu.h"
 #include "Output.h"
 
 class Game {

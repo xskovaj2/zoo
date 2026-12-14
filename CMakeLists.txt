@@ -18,9 +18,6 @@ add_executable(untitled main.cpp
         Menu.h
         Game.cpp
         Game.h
-
-
-
 )
 
 
