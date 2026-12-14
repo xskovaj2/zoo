@@ -7,7 +7,7 @@
 #include "Output.h"
 
 class Game {
-    bool isNumber(char choice);
+    bool isNumber(std::string choice);
     bool isRoom(int choice, Player* player);
     bool isPlace(int choice, Player* player);
     bool isComand(std::string choice);

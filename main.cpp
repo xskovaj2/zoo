@@ -22,7 +22,11 @@ int main() {
     Output output;
     Game game;
     //Map map;
-    Room hallway(1, "hallway", "yep its a hallway", {}, {}, false, nullptr);
+    Collectable key("key", "its a key", "item");
+    PlaceOfInterest table("table", "mm yes a table", {&key}, true);
+    Room room(1, "bedroom", "yep its a bedroom", {}, {}, true, &key);
+    Room hallway(1, "hallway", "yep its a hallway", {&table}, {&room}, false, nullptr);
+
     std::string name = "";
     if (menu.run()) {
         std::cout << "what is your name?\n";

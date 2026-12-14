@@ -33,7 +33,11 @@ int Output::placeOutput(PlaceOfInterest* place) {
         std::cout << i << " - pick up "<<collectable->getName()<<"\n";
         i++;
     }
-    if (place->m_hasRuby) std::cout << i << " - pick up ruby\n";
+    if (place->m_hasRuby) {
+        std::cout << i << " - pick up ruby\n";
+        i++;
+    }
+
     return i-1;
 }
 
