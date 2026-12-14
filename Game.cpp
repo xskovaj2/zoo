@@ -14,12 +14,14 @@ static int parseNumber(std::string s) {
 }
 
 bool Game::isRoom(int choice, Player* player) {
-    return ((choice > player->getLocation()->getPlaces().size()) and (choice <= player->getLocation()->getAdjacentRooms().size()
-        + player->getLocation()->getPlaces().size()));
+    int places = static_cast<int>(player->getLocation()->getPlaces().size());
+    int rooms  = static_cast<int>(player->getLocation()->getAdjacentRooms().size());
+    return choice > places && choice <= places + rooms;
 }
 
 bool Game::isPlace(int choice, Player *player) {
-    return (choice <= player->getLocation()->getPlaces().size());
+    int places = static_cast<int>(player->getLocation()->getPlaces().size());
+    return (choice <= places);
 }
 
 bool Game::isComand(std::string choice) {
@@ -50,35 +52,39 @@ void Game::run(Output* output, Player* player) {
         }
         if (isRoom(numChoice, player)) {
             int roomIndex = numChoice - static_cast<int>(player->getLocation()->getPlaces().size())-1;
-            player->changeLocation(player->getLocation()->getAdjacentRooms()[roomIndex]);
-        } else if (isPlace(numChoice, player)) {
+            if (output->moveOutput(player->getLocation()->getAdjacentRooms()[roomIndex], player)) {
+                player->changeLocation(player->getLocation()->getAdjacentRooms()[roomIndex]);
+                continue;
+            }
+        }
+        if (isPlace(numChoice, player)) {
             PlaceOfInterest *currentPlace = player->getLocation()->getPlaces()[numChoice - 1];
-            std::string placeInput = " ";
-            while (placeInput != "leave" and m_isRunning != false) {
+            std::string placeInput;
+            while (placeInput != "leave") {
                 int placeOptions = output->placeOutput(currentPlace);
                 std::cin >> placeInput;
-                if (isComand(placeInput)) {
-                    m_isRunning = output->executeCommand(placeInput, player);
-                    continue;
-                }
-                if (placeInput == "leave") continue;
+                if (placeInput == "leave") break;
                 int placeChoice = parseNumber(placeInput);
                 if (placeChoice < 1 || placeChoice > placeOptions) {
                     std::cout << "invalid input\n";
                     continue;
                 }
-                if (placeChoice <= currentPlace->getCollectables().size()) {
+                if (placeChoice <= static_cast<int>(currentPlace->getCollectables().size())) {
+                    std::cout << "you picked up " << currentPlace->getCollectables()[placeChoice - 1]->getName() <<
+                            "\n";
                     player->addCollectable(currentPlace, currentPlace->getCollectables()[placeChoice - 1]);
                     continue;
                 }
                 if (currentPlace->m_hasRuby and placeChoice == placeOptions) {
                     player->pickUpRuby();
+                    std::cout << "you picked up a ruby\n";
                     currentPlace->m_hasRuby = false;
                 }
             }
         }
     }
 }
+
 
 
 

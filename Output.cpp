@@ -23,11 +23,10 @@ int Output::roomOutput(Room* room) {
 }
 
 int Output::placeOutput(PlaceOfInterest* place) {
-    controls();
     std::cout << place->getName()<<": \n";
     std::cout << place->getDescription()<<"\n";
     int i = 1;
-    if (place->getCollectables().size()==0) std::cout << "Theres nothing interesting here.\n";
+    if (place->getCollectables().empty()) std::cout << "Theres nothing interesting here.\n";
     else  std::cout << "You can: \n";
     for (Collectable* collectable : place->getCollectables()) {
         std::cout << i << " - pick up "<<collectable->getName()<<"\n";
@@ -37,6 +36,8 @@ int Output::placeOutput(PlaceOfInterest* place) {
         std::cout << i << " - pick up ruby\n";
         i++;
     }
+    std::cout << "go back - 'leave'\n";
+    std::cout << "type number of your action of choice\n";
 
     return i-1;
 }
@@ -46,13 +47,14 @@ void Output::controls() {
     std::cout << "Controls:  Inventory: 'i', Diary: 'd', Map: 'm', Exit game: 'exit'\n\n";
 }
 
-void Output::moveOutput(Room *room, Player *player) {
+bool Output::moveOutput(Room *room, Player *player) {
     controls();
     if (room->isLocked()) {
         if (room->getName() == "basement") {
             if (player->isInInventoryName("fuse")) {
                 std::cout << "You put the fuse in the fuse box. You can now see in the basement\n";
                 room->unlock();
+                return true;
             }else {
                 std::cout << "Its too dark, but theres a fuse box behind the door. Looks like a fuse is missing,\n"
                          "you should find one before going inside\n";
@@ -62,9 +64,12 @@ void Output::moveOutput(Room *room, Player *player) {
             if (player->isInInventoryPointer(room->getKey())) {
                 std::cout << "You unlock the door with "<<room->getKey()->getName()<<"\n";
                 room->unlock();
+                return true;
             }
         }
+        return false;
     }
+    return true;
 }
 
 Output::Output() {
